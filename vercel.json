@@ -5,7 +5,8 @@
       "source": "/api/(.*)",
       "destination": "$API_BASE_URL/$1"
     },
-    // NEW: Catch-all for client-side routing (must be last!)
+
+    // Catch-all rewrite to serve index.html for client-side routing
     {
       "source": "/(.*)",
       "destination": "/index.html"
