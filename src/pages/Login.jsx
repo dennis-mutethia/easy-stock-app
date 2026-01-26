@@ -55,7 +55,7 @@ export default function Login() {
         {/* Optional subtle gradient overlay - remove if you don't want it */}
         <div className="absolute inset-0 bg-gradient-to-br from-purple-900 via-black to-blue-900 opacity-30 pointer-events-none"></div>
 
-        <div className="relative max-w-lg w-full">  {/* ← This line changed */}
+        <div className="relative max-w-md w-full">  {/* ← This line changed */}
         {/* Logo / Title */}
         <div className="text-center mb-10">
           <h1 className="text-4xl font-bold text-white mb-2">Easy Stock</h1>
@@ -76,7 +76,7 @@ export default function Login() {
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+254700000000"
+                placeholder="0712345678"
                 className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
               />
             </div>
