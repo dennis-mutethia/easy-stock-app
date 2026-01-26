@@ -1,10 +1,17 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
   server: {
-    host: true,  // or host: '0.0.0.0'
+    proxy: {
+      // Proxy ANY request starting with /api to your backend
+      '/api': {
+        target: 'https://easy-stock-backend.vercel.app',
+        changeOrigin: true,
+        secure: true,        // Vercel uses HTTPS
+        rewrite: (path) => path.replace(/^\/api/, ''),  // IMPORTANT: strips /api prefix
+      },
+    },
   },
-})
+});
