@@ -1,12 +1,5 @@
 {
   "rewrites": [
-    // Your existing API proxy (forwards /api/* to backend, stripping /api)
-    {
-      "source": "/api/(.*)",
-      "destination": "$API_BASE_URL/$1"
-    },
-
-    // Catch-all rewrite to serve index.html for client-side routing
     {
       "source": "/(.*)",
       "destination": "/index.html"
