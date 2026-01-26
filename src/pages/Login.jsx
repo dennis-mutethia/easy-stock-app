@@ -2,6 +2,10 @@
 import { useState } from 'react';
 
 export default function Login() {
+  const API_BASE_URL = import.meta.env.PROD 
+  ? 'https://easy-stock-backend.vercel.app' 
+  : '/api';  // Uses Vite proxy in dev
+
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -15,7 +19,7 @@ export default function Login() {
     setSuccess('');
 
     try {
-      const response = await fetch('/api/auth/login', {
+      const response = await fetch(`${API_BASE_URL}/auth/login`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

@@ -21,7 +21,7 @@ export default function StockTake() {
       if (stockDate) params.append('stock_date', stockDate);
       if (categoryId !== '0') params.append('category_id', categoryId);
 
-      const response = await apiFetch(`api/stock/filter/${stockDate}`);
+      const response = await apiFetch(`stock/filter/${stockDate}`);
       const data = await response.json();
 
       if (!response.ok) throw new Error(data.detail || 'Failed to load');
@@ -53,7 +53,7 @@ export default function StockTake() {
     setSaving(prev => ({ ...prev, [id]: true }));
 
     try {
-      const response = await apiFetch(`/api/stock/${id}`, {
+      const response = await apiFetch(`stock/${id}`, {
         method: 'PATCH',
         body: JSON.stringify({
           opening: opening,
